@@ -55,7 +55,7 @@ const normalizeIdentifier = (raw: string) => decodeURIComponent(raw || '').trim(
 const toAbsoluteImage = (url: string): string => {
   if (!url) return '/images/placeholder-product.jpg';
   if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  if (url.startsWith('/')) return `https://lomashwood-backend.vercel.app${url}`;
+  if (url.startsWith('/')) return `https://lomashwood-backend-gules.vercel.app${url}`;
   return url;
 };
 
@@ -96,7 +96,7 @@ async function fetchProductById(id: string): Promise<ApiProduct | null> {
     }
   }
 
-  urlsToTry.push(`https://lomashwood-backend.vercel.app/api/v1/products/${id}`);
+  urlsToTry.push(`https://lomashwood-backend-gules.vercel.app/api/v1/products/${id}`);
 
   for (const url of urlsToTry) {
     try {

@@ -102,7 +102,7 @@ export interface UseInfiniteProductsReturn {
 
 const DEFAULT_LIMIT = 12;
 const DEFAULT_API_ENDPOINT =
-  `${process.env.NEXT_PUBLIC_API_URL || 'https://lomashwood-backend.vercel.app/api/v1'}/products`;
+  `${process.env.NEXT_PUBLIC_API_URL || 'https://lomashwood-backend-gules.vercel.app/api/v1'}/products`;
 
 const mapApiProduct = (raw: any): Product => ({
   id: raw.id,

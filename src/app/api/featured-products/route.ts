@@ -28,7 +28,7 @@ const getBaseCandidates = (): string[] => {
     }
   }
 
-  urls.push('https://lomashwood-backend.vercel.app/api/v1');
+  urls.push('https://lomashwood-backend-gules.vercel.app/api/v1');
 
   return Array.from(new Set(urls));
 };

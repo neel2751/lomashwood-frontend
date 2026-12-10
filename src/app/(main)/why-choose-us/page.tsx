@@ -39,11 +39,12 @@ type LatestProject = {
 };
 
 async function getLatestProjects(): Promise<LatestProject[]> {
-  const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://lomashwood-backend.vercel.app/api/v1';
+  const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://lomashwood-backend-gules.vercel.app/api/v1';
 
   try {
     const response = await fetch(`${apiBaseUrl}/projects`, {
       next: { revalidate: 300 },
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {

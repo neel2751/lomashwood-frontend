@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-const BACKEND_BASE = 'https://lomashwood-backend.vercel.app/api/v1';
+const BACKEND_BASE = 'https://lomashwood-backend-gules.vercel.app/api/v1';
 
 const getBase = (): string => {
   const configured = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '');
