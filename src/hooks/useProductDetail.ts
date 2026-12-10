@@ -143,7 +143,7 @@ export interface UseProductDetailReturn {
 }
 
 const DEFAULT_API_ENDPOINT =
-  `${process.env.NEXT_PUBLIC_API_URL || 'https://lomashwood-backend.vercel.app/api/v1'}/products`;
+  `${process.env.NEXT_PUBLIC_API_URL || 'https://lomashwood-backend-gules.vercel.app/api/v1'}/products`;
 
 const mapApiProductToDetail = (rawProduct: any): ProductDetail => ({
   id: rawProduct.id,

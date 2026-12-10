@@ -38,7 +38,7 @@ async function getShowrooms() {
       }
     }
 
-    urlsToTry.push('https://lomashwood-backend.vercel.app/api/v1/showrooms');
+    urlsToTry.push('https://lomashwood-backend-gules.vercel.app/api/v1/showrooms');
 
     const mapShowroom = (row: any) => {
       const addressObject =
@@ -81,7 +81,7 @@ async function getShowrooms() {
 
     for (const url of urlsToTry) {
       try {
-        const res = await fetch(url, { next: { revalidate: 3600 } });
+        const res = await fetch(url, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(10000) });
         if (!res.ok) {
           continue;
         }

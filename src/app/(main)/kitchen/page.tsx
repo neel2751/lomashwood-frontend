@@ -78,7 +78,7 @@ async function getKitchenProducts(searchParams?: KitchenSearchParams) {
       }
     }
 
-    urlsToTry.push(`https://lomashwood-backend.vercel.app/api/v1/products?${query}`);
+    urlsToTry.push(`https://lomashwood-backend-gules.vercel.app/api/v1/products?${query}`);
 
     let rows: BackendProduct[] = [];
 

@@ -55,7 +55,7 @@ function getShowroomApiUrls(pathSuffix = "") {
     }
   }
 
-  urlsToTry.push(`https://lomashwood-backend.vercel.app/api/v1/showrooms${pathSuffix}`)
+  urlsToTry.push(`https://lomashwood-backend-gules.vercel.app/api/v1/showrooms${pathSuffix}`)
 
   return Array.from(new Set(urlsToTry))
 }
@@ -168,7 +168,7 @@ function mapShowroom(raw: RawShowroom): Showroom {
 async function fetchShowroomList() {
   for (const url of getShowroomApiUrls()) {
     try {
-      const res = await fetch(url, { next: { revalidate: 3600 } })
+      const res = await fetch(url, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(10000) })
       if (!res.ok) continue
 
       const payload = await res.json()
@@ -192,7 +192,7 @@ async function fetchShowroomList() {
 async function fetchShowroomById(id: string) {
   for (const url of getShowroomApiUrls(`/${id}`)) {
     try {
-      const res = await fetch(url, { next: { revalidate: 3600 } })
+      const res = await fetch(url, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(10000) })
       if (!res.ok) continue
       const payload = await res.json()
       if (payload && typeof payload === "object") {

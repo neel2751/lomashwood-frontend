@@ -148,7 +148,7 @@ export const productService = {
       }
 
       const configuredBase = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
-      const publicBase = "https://lomashwood-backend.vercel.app/api/v1";
+      const publicBase = "https://lomashwood-backend-gules.vercel.app/api/v1";
 
       const directBaseCandidates = [
         configuredBase?.endsWith("/api/v1")
